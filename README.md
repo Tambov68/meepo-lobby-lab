@@ -1,14 +1,25 @@
 # Meepo Lobby Lab
 
-A local 5v5 practice lobby for Meepo in Dota 2 (Windows, Melonity). Play with four allied bots and five opponents, set up Meepo’s level and items, and repeat specific enemy spell scenarios. No matchmaking or Meepo Pro required.
+A local 5v5 practice lobby for Meepo in Dota 2 (Windows, Melonity). Play with four allied bots and five opponents, set up Meepo’s level and items, and run repeatable enemy spell scenarios. No matchmaking or Meepo Pro required.
 
-## Download and install
+## Download
 
-[Download the latest build](../../releases/latest/download/MeepoLobbyLab.zip) · [Release notes](../../releases)
+Open the [latest release](https://github.com/Tambov68/meepo-lobby-lab/releases/latest), select **Assets → Source code (zip)**, and extract the archive. Open the extracted folder containing `Dota/` and `Melonity/`.
 
-1. Close Dota 2. Back up your existing `bots` folder, if you have one. Copy the contents of the ZIP’s `Dota` folder into your Dota 2 installation so the Lua files land in `game/dota/scripts/vscripts/bots/`.
-2. Copy `Melonity/MeepoBotTests-Teams.js` into your Melonity `scripts` folder. Enable **Load local scripts** and press **F7**.
-3. From Dota’s main menu, open **Meepo Bot Tests · Teams → Local test → 1. Setup** and click **Start local test**. Wait for step 2/2, pick Meepo, select the main hero, and click **Prepare Meepo**.
-4. Open **2. Scenarios**, pick a scenario, and click **Start selected scenario**.
+## Install
 
-If bots spawn but scenarios don’t start, create a local All Pick lobby with cheats enabled and select **Local Dev Script** for both teams. Full English and Russian instructions are included in the ZIP.
+1. Close Dota 2. In Steam, open **Dota 2 → Manage → Browse local files**.
+2. If you already have a `bots` folder, back it up before replacing any files. Copy the **contents** of the extracted `Dota/` folder into your Dota 2 installation. `hero_selection.lua` and the other Lua files should be directly inside `game/dota/scripts/vscripts/bots/`.
+3. Copy `Melonity/MeepoBotTests-Teams.js` into your Melonity `scripts` folder. Enable **Load local scripts**, disable older copies of Meepo Bot Tests if present, and press **F7**.
+
+## Quick start
+
+1. From Dota’s main menu, open **Meepo Bot Tests · Teams → Local test → 1. Setup** and click **Start local test**. On a cold start, the map may open without bots at step 1/2. Wait for the automatic reload at step 2/2.
+2. Pick Meepo if needed. Select only your main Meepo and click **Prepare Meepo** to grant max level and the practice loadout.
+3. Open **2. Scenarios**, select a scenario, and click **Start selected scenario**. To send allied bots back to the fountain, enable **Show extra controls** and use **Sideline allied bots**.
+
+## If the scenarios don’t start
+
+Bots can spawn without running the custom scenario AI. Create a lobby with **Local Host**, **All Pick**, and **Enable Cheats**. Fill the empty slots with bots and select **Local Dev Script** for both teams. Pick Meepo and try the scenario again.
+
+If the console reports **Script not found**, check that the Lua files aren’t nested inside an extra `bots/` folder.
