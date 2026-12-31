@@ -1774,7 +1774,7 @@ do
         if ui.meepoTrace and ui.meepoTrace:Get() then write("loaded v3 death_window=8") end
     end
     function MT.reset()
-        S = {units={}, rows={}, total=0, next=0, roster=0, errors=0}
+        S = {units={}, rows={}, total=0, next=0, roster=0}
     end
     MT.reset()
     local function enabled()
@@ -1875,11 +1875,8 @@ do
         local v=d.config
         local group=string.format("DEATH at=%.3f ",d.at)
         local summary=group..(v and ("anchor="..v.anchor.." "..v.settings) or "anchor=unknown")
-        local ok,native=pcall(function()
-            local w=switches()
-            return w and tostring(w:Get()) or "unknown"
-        end)
-        summary=summary.." umbrella_dodge="..(ok and native or "unknown")
+        local w=switches()
+        summary=summary.." umbrella_dodge="..(w and tostring(w:Get()) or "unknown")
         S.lastDeath=summary
         write(summary)
         local events={}
@@ -1936,18 +1933,14 @@ do
         write(line)
     end
     function MT.call(fn,...)
-        local ok,err=pcall(fn,...)
-        if not ok then
-            S.errors=S.errors+1
-            if S.errors<=3 then pcall(write,"error "..tostring(err)) end
-        end
+        return fn(...)
     end
     function MT.finish(reason)
         if S.main then
             MT.call(MT.dump)
             for _,r in pairs(S.units) do MT.call(MT.flush,r) end
-            MT.call(write,"end reason="..reason.." events="..S.total.." errors="..S.errors)
-            previous={lastDeath=S.lastDeath,match=S.match,rows=S.rows,total=S.total,errors=S.errors}
+            MT.call(write,"end reason="..reason.." events="..S.total)
+            previous={lastDeath=S.lastDeath,match=S.match,rows=S.rows,total=S.total}
         end
         MT.reset()
     end
@@ -1955,7 +1948,7 @@ do
         local a=S.main and S or previous or S
         local last={}
         for i=math.max(1,#a.rows-11),#a.rows do last[#last+1]=a.rows[i] end
-        return {enabled=ui.meepoTrace and ui.meepoTrace:Get(),active=S.main~=nil,last_death=a.lastDeath,match=a.match,total=a.total,errors=a.errors,last=last}
+        return {enabled=ui.meepoTrace and ui.meepoTrace:Get(),active=S.main~=nil,last_death=a.lastDeath,match=a.match,total=a.total,last=last}
     end
     local function scan(r,a)
         if not valid(a) then return end
