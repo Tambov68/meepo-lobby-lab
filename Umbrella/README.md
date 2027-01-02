@@ -1,5 +1,7 @@
 # Meepo Lobby Tests · Umbrella
 
+> 📦 **[Скачать готовый архив Meepo-Lobby-Tests-Umbrella.zip](https://github.com/Tambov68/meepo-lobby-lab/releases/latest/download/Meepo-Lobby-Tests-Umbrella.zip)**　·　⚔️ **[Скрипт OpenAI Five Meepo](https://github.com/Tambov68/openai-five-meepo)**
+
 Локальная тренировка на миде для одного игрока на Meepo и девяти ботов. Пять дуэлей, общий бой и отдельная тренировка против Arc Warden. Это предварительная сборка для проверки в Dota 2.
 
 ## Установка
