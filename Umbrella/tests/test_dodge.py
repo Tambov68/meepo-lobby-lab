@@ -76,6 +76,7 @@ Ability.GetName=function(a)return a.name end
 Ability.GetOwner=function(a)return a.owner end
 Ability.GetLevelSpecialValueFor=function(a,k)return ({impact_radius=275,projectile_travel_time=.75,tentacle_range=425,damage_radius=250,transform_duration=.5,duration=idx==2 and 3 or 12})[k] end
 Ability.GetCooldown=function(a)return a.cd end
+Ability.SecondsSinceLastUse=function(a)return a.used and t-a.used or -1 end
 Ability.GetCastPoint=function()return 0.1 end
 Ability.IsInAbilityPhase=function(a)return a.phase end
 Player.PrepareUnitOrders=function() end
@@ -259,6 +260,74 @@ class DodgeSafetyTests(unittest.TestCase):
                 assert(not DL.job and not db.lobby_dodger_restore)
             end
         """)
+
+class BlinkTests(unittest.TestCase):
+    def run_blink(self, initial_cd, event, name="item_blink"):
+        lua = LuaRuntime()
+        lua.globals().initial_cd = initial_cd
+        lua.globals().blink_name = name
+        return lua.execute(STUB + lab + """
+            local blink={name=blink_name,owner=main,cd=initial_cd}
+            NPC.GetItem=function(u,k)if u==main and k==blink.name then return blink end end
+            Entity.IsAbility=function(u)return u==blink or u==spell or u==dig end
+            DL.menu(tab)
+            idx=1 t=0 DL.start(1,1,1,true,false)
+            t=1 DL.tick()
+            local w=assert(DL.job.watch[main])
+            spell.cd=10
+            t=1.1 DL.tick()
+            t=1.2 blink.cd=math.max(initial_cd-0.2,0) DL.tick()
+            t=1.4 blink.cd=math.max(initial_cd-0.4,0) main.x=270 DL.tick()
+            t=1.6 blink.cd=math.max(initial_cd-0.6,0) main.x=355 DL.tick()
+        """ + event + """
+            t=1.77 DL.tick()
+            t=1.9 DL.tick()
+            t=4 DL.tick()
+            return w.row,DL.stats[1].buckets["bex_cosmic_horrors/main/current"]
+        """)
+
+    def test_short_blink_after_readiness_changes(self):
+        for item in ("item_blink", "item_swift_blink", "item_arcane_blink", "item_overwhelming_blink"):
+            for cd in (0, 0.2):
+                with self.subTest(item=item, cd=cd):
+                    row, stat = self.run_blink(cd, """
+                        t=1.76
+                        script.OnPrepareUnitOrders({order=1,ability=blink,npc=main})
+                        blink.cd=15
+                        main.x=main.x+155
+                    """, item)
+                    self.assertEqual(row.blink_ready, cd == 0)
+                    self.assertFalse(row.jump)
+                    self.assertTrue(row.blink)
+                    self.assertEqual((row.outcome, stat.walks), ("other", 0))
+
+    def test_existing_blink_cooldown_does_not_count_as_use(self):
+        row, stat = self.run_blink(12, "blink.cd=11.23")
+        self.assertFalse(row.blink_ready or row.blink)
+        self.assertEqual((row.outcome, stat.walks), ("other", 0))
+
+    def test_short_blink_between_observations(self):
+        for used in ("1.76", "0.95", "nil"):
+            with self.subTest(used=used):
+                row, stat = self.run_blink(0.7, """
+                    blink.used="""+used+"""
+                    blink.cd=15
+                    main.x=main.x+155
+                """)
+                self.assertFalse(row.blink_ready)
+                self.assertEqual(bool(row.blink), used=="1.76")
+                self.assertEqual(stat.walks, 0 if row.blink else 1)
+
+    def test_damage_lockout_is_not_blink(self):
+        for cd in (0, 0.2):
+            with self.subTest(cd=cd):
+                row, stat = self.run_blink(cd, """
+                    script.OnEntityHurt({target=main,source=h,ability=spell,damage=20})
+                    blink.cd=3
+                """)
+                self.assertEqual(row.blink_ready, cd == 0)
+                self.assertFalse(row.blink)
+                self.assertEqual((row.outcome, stat.hits), ("hit", 1))
 
 class DodgeTests(unittest.TestCase):
     def setUp(self):

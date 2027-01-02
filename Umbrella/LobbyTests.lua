@@ -1387,6 +1387,8 @@ do
 		q[key]=q[key] or {runs=0,deaths=0,time=0}
 		q[key].runs=q[key].runs+1
 		q.at,q.score=nil,nil
+		q.hero=Heroes.GetLocal()
+		q.alive=Entity.IsAlive(q.hero)
 		q.active,q.start=key,GameRules.GetGameTime()
 		return true
 	end
@@ -1400,6 +1402,32 @@ do
 		if r.action=="respawn" then Bots.revive_status=key end
 		if key then notify(key) end
 	end
+	local function record_death(q,source,a)
+		local now=GameRules.GetGameTime()
+		if not q.at or (q.alive and now-q.at>1) then
+			q.at,q.score=now,-1
+			q[q.active].deaths=q[q.active].deaths+1
+		end
+		local killer=source and Entity.IsEntity(source) and Entity.IsNPC(source) and NPC.GetUnitName(source) or "-"
+		local cause=a and Entity.IsEntity(a) and Entity.IsAbility(a) and Ability.GetName(a) or "-"
+		local score=(cause~="-" and 2 or 0)+(killer~="-" and killer~="npc_dota_hero_meepo" and 1 or 0)
+		if score<=q.score then return end
+		q.score=score
+		q.last=L("lt_lab_"..q.active).." · "..math.floor(q.at-q.start).."s · "..killer:gsub("^npc_dota_hero_","").." · "..cause
+	end
+	function Bots.check_life()
+		local q=Bots.rounds
+		if not q or not q.active or q.match~=GameRules.GetMatchID() then return end
+		if q.hero~=Heroes.GetLocal() or not Entity.IsEntity(q.hero) then return end
+		local alive=Entity.IsAlive(q.hero)
+		if alive==q.alive then return end
+		q.alive=alive
+		if alive then
+			q.at,q.score=nil,nil
+		elseif not q.at then
+			record_death(q)
+		end
+	end
 	function Bots.death(e)
 		local q=Bots.rounds
 		local r=Bots.revive
@@ -1411,19 +1439,7 @@ do
 		if not main or not Entity.IsEntity(u) or not Entity.IsNPC(u) or NPC.GetUnitName(u)~="npc_dota_hero_meepo" or NPC.IsIllusion(u) then return end
 		if u~=main and (not NPC.IsMeepoClone(u) or Hero.GetPlayerID(u)~=Hero.GetPlayerID(main)) then return end
 		if replay then finish_respawn(r.failure) return end
-		local now=GameRules.GetGameTime()
-		local source=e.source
-		local killer=source and Entity.IsEntity(source) and Entity.IsNPC(source) and NPC.GetUnitName(source) or "-"
-		local a=e.ability
-		local cause=a and Entity.IsEntity(a) and Entity.IsAbility(a) and Ability.GetName(a) or "-"
-		local score=(cause~="-" and 2 or 0)+(killer~="-" and killer~="npc_dota_hero_meepo" and 1 or 0)
-		if not q.at or now-q.at>1 then
-			q.at,q.score=now,-1
-			q[q.active].deaths=q[q.active].deaths+1
-		end
-		if score<=q.score then return end
-		q.score=score
-		q.last=L("lt_lab_"..q.active).." · "..math.floor(now-q.start).."s · "..killer:gsub("^npc_dota_hero_","").." · "..cause
+		if q.hero==main and (q.alive or q.at) then record_death(q,e.source,e.ability) end
 	end
 	local function report()
 		local q=Bots.rounds
@@ -1935,7 +1951,9 @@ local function beginCast(j,now)
 			row.dig,row.dig_attempt=false,false
 			row.dig_ready=dig and Ability.GetCooldown(dig)<=0 and Ability.IsCastable(dig,NPC.GetMana(u)) or false
 			row.blink_ready=blink and Ability.IsCastable(blink,NPC.GetMana(u)) or false
-			j.watch[u]={p=p,prev=p,row=row,low=row.hp,dig=dig,dig_available=row.dig_ready,blink=blink,hull=NPC.GetHullRadius(u) or 0}
+			j.watch[u]={p=p,prev=p,row=row,low=row.hp,dig=dig,dig_available=row.dig_ready,
+				blink=blink,blink_available=row.blink_ready,blink_cd=blink and Ability.GetCooldown(blink),
+				blink_checked=now,hull=NPC.GetHullRadius(u) or 0}
 		end
 	end
 	report(string.format("%s · %d/%d",modes[j.mode],DL.round+1,j.total))
@@ -1986,6 +2004,14 @@ do
     local function remember(r,t,text)
         local q=r.history
         if not q then q={head=1,n=0} r.history=q end
+        if q.frozen_at and t>q.frozen_at then
+            local live={head=q.head,n=q.n,lost=q.lost}
+            for i=0,q.n-1 do
+                local slot=(q.head+i-1)%512+1
+                live[slot]=q[slot]
+            end
+            q,r.history=live,live
+        end
         while q.n>0 and (q.n>=512 or q[q.head].t<t-8) do
             if q[q.head].t>=t-8 then q.lost=q[q.head].t end
             q[q.head]=nil
@@ -2046,8 +2072,11 @@ do
     local function queueDeath(r,t)
         if not S.pending then
             local v=S.config
-            local d={at=t,units={},config=v and v.at<=t and t-v.at<=0.35 and v or nil,kills={}}
+            local native=switches()
+            local d={at=t,units={},kills={},dodge=native and tostring(native:Get()) or "unknown"}
+            if v and v.at<=t and t-v.at<=0.35 then d.config={anchor=v.anchor,settings=v.settings} end
             for _,other in pairs(S.units) do
+                if other.history then other.history.frozen_at=t end
                 d.units[#d.units+1]={r=other,x=other.live,history=other.history,order=other.order,id=other.id}
             end
             S.pending=d
@@ -2069,8 +2098,7 @@ do
         local v=d.config
         local group=string.format("DEATH at=%.3f ",d.at)
         local summary=group..(v and ("anchor="..v.anchor.." "..v.settings) or "anchor=unknown")
-        local native=switches()
-        summary=summary.." umbrella_dodge="..(native and tostring(native:Get()) or "unknown")
+        summary=summary.." umbrella_dodge="..d.dodge
         S.lastDeath=summary
         write(summary)
         local events={}
@@ -2409,9 +2437,20 @@ local function observe(j,now)
 					w.dig_available=Ability.IsCastable(w.dig,NPC.GetMana(u))
 				end
 			end
-			if w.blink and r.blink_ready and Entity.IsEntity(w.blink) and Ability.GetCooldown(w.blink)>4 then
-				r.blink=true
-				react(w,"Blink")
+			if not r.blink and w.blink and Entity.IsEntity(w.blink) then
+				local cooldown=Ability.GetCooldown(w.blink)
+				local used=w.blink_available and cooldown>4
+				if not used and cooldown>4 and cooldown>w.blink_cd then
+					local age=Ability.SecondsSinceLastUse(w.blink)
+					used=age>=0 and age<=now-w.blink_checked
+				end
+				if used then
+					r.blink=true
+					react(w,"Blink")
+				else
+					w.blink_cd,w.blink_checked=cooldown,now
+					w.blink_available=cooldown<=0 and Ability.IsCastable(w.blink,NPC.GetMana(u))
+				end
 			end
 			local moved=distance2(w.p,p)
 			if moved>12 then react(w,"move") end
@@ -2569,6 +2608,7 @@ function script.OnUpdate()
 	run_kit()
 	Bots.check_gear()
 	Bots.check_respawn()
+	Bots.check_life()
 	MT.tick()
 end
 

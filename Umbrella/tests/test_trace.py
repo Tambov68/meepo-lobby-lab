@@ -307,6 +307,66 @@ class TraceTests(unittest.TestCase):
             script.OnGameEnd();assert(count("end reason=game_end")==1)
         """)
 
+    def test_safeguard_snapshot_precedes_delayed_dump(self):
+        for initial, changed in (("true","false"), ("false","true"), ("nil","true")):
+            with self.subTest(initial=initial):
+                self.setUp()
+                self.L.execute('function sg(v) native=nil if v~=nil then native={Get=function()return v end} end end')
+                self.L.execute("sg("+initial+")")
+                self.start()
+                self.L.execute("""
+                    now=10.05;clone.dead=true;hero.dead=true
+                    script.OnEntityKilled({target=clone})
+                    sg("""+changed+""")
+                    now=10.4;script.OnUpdate()
+                """)
+                expected="unknown" if initial=="nil" else initial
+                self.assertEqual(self.L.globals().count("umbrella_dodge="+expected),1)
+
+    def test_safeguard_snapshot_on_polled_death(self):
+        self.L.execute("native={Get=function() return true end}")
+        self.start()
+        self.L.execute("""
+            now=10.1;clone.dead=true;hero.dead=true;script.OnUpdate()
+            native=nil
+            script.OnGameEnd()
+            assert(count("umbrella_dodge=true")==1)
+        """)
+
+    def test_death_window_keeps_boundary_after_later_events(self):
+        self.start()
+        self.L.execute("""
+            Modifier={GetName=function()return "modifier_stunned" end,GetCaster=function()return other end}
+            now=10.01;order(clone,100,100)
+            now=10.125;order(clone,200,200);order(hero,201,201)
+            now=18;order(clone,210,210);order(hero,211,211)
+            now=18.125;clone.dead=true;hero.dead=true
+            script.OnEntityKilled({target=clone})
+            script.OnEntityHurt({source=other,target=clone,damage=166})
+            now=18.325;script.OnModifierDestroy(clone,{})
+            order(hero,300,300)
+            log={};now=18.5;script.OnUpdate()
+            assert(count("point=200,200")==1 and count("point=201,201")==1)
+            assert(count("point=100,100")==0 and count("point=300,300")==0)
+            assert(count("dmg=166")==1)
+        """)
+
+    def test_wrapped_history_survives_post_death_burst(self):
+        self.start()
+        self.L.execute("""
+            now=11
+            for i=1,550 do order(clone,i,42) end
+            clone.dead=true;hero.dead=true
+            script.OnEntityKilled({target=clone})
+            now=11.2
+            for i=1,520 do order(clone,i,99) end
+            log={};now=11.4;script.OnUpdate()
+            assert(count("history_truncated")==1)
+            for i,line in ipairs(log) do if not line:find(" history ",1,true) then log[i]="" end end
+            assert(count("point=39,42,")==1 and count("point=550,42,")==1)
+            assert(count("point=38,42,")==0 and count("point=520,99,")==0)
+        """)
+
     def test_stale_optional_data(self):
         self.L.execute('OpenAIFiveMeepoTelemetry={hero=11,match="100"}')
         self.start()

@@ -47,6 +47,61 @@ class RoundTests(unittest.TestCase):
     def run_case(self, case):
         LuaRuntime().execute(FIXTURE+case)
 
+    def test_round_death_without_kill_callback_or_trace(self):
+        self.run_case("""
+            assert(not widgets.lt_trace:Get())
+            widgets.lt_lab_apply.click()
+            hero.dead=true
+            tick();tick(1.2);tick(3)
+            assert(Bots.rounds.willow.deaths==1 and Bots.rounds.last:find(" · - · -",1,true))
+            hero.dead=false;tick(0.1)
+            hero.dead=true;tick(0.1)
+            assert(Bots.rounds.willow.deaths==2)
+        """)
+
+    def test_death_event_and_poll_share_count_and_best_cause(self):
+        for first in (True, False):
+            with self.subTest(event_first=first):
+                self.run_case("""
+                    widgets.lt_lab_apply.click()
+                    local event={target=hero,source=other,ability={id=42,ability="lina_laguna_blade"}}
+                    hero.dead=true
+                """+("script.OnEntityKilled(event);tick(1.2)" if first else
+                     "tick();tick(1.2);script.OnEntityKilled(event)")+"""
+                    script.OnEntityKilled({target=hero})
+                    assert(Bots.rounds.willow.deaths==1)
+                    assert(Bots.rounds.last:find("lina_laguna_blade",1,true))
+                """)
+
+    def test_quick_respawn_rearms_death_counter(self):
+        self.run_case("""
+            widgets.lt_lab_apply.click()
+            for i=1,2 do
+                hero.dead=true;tick(0.1)
+                script.OnEntityKilled({target=hero})
+                hero.dead=false;tick(0.1)
+            end
+            assert(Bots.rounds.willow.deaths==2)
+        """)
+
+    def test_existing_death_and_inactive_round_do_not_count(self):
+        self.run_case("""
+            hero.dead=true
+            widgets.lt_lab_apply.click();tick()
+            assert(Bots.rounds.willow.deaths==0)
+            hero.dead=false;tick()
+            widgets.lt_lab_off.click()
+            hero.dead=true;tick()
+            assert(Bots.rounds.willow.deaths==0)
+        """)
+
+    def test_different_match_is_not_counted(self):
+        self.run_case("""
+            widgets.lt_lab_apply.click();tick()
+            match=92;hero.dead=true;tick()
+            assert(Bots.rounds.willow.deaths==0)
+        """)
+
     def test_hidden_live_no_enemy_team_data(self):
         self.run_case("""
             replay()

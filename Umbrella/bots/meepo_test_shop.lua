@@ -13,12 +13,13 @@ function shop.request(message)
 	return true
 end
 
-local function collect(name, owned, needs, depth)
+local function collect(name, owned, stash, needs, depth)
 	if not name or name == "" or depth > 10 then return end
 	if (owned[name] or 0) > 0 then
 		owned[name] = owned[name] - 1
 		return
 	end
+	if stash[name] then return true end
 	local options = GetItemComponents(name)
 	local parts = options and options[1]
 	if name == "item_power_treads" then parts = {"item_boots","item_belt_of_strength","item_gloves"} end
@@ -27,7 +28,7 @@ local function collect(name, owned, needs, depth)
 		return
 	end
 	for _, part in ipairs(parts) do
-		if part ~= name then collect(part, owned, needs, depth+1) end
+		if part ~= name and collect(part, owned, stash, needs, depth+1) then return true end
 	end
 end
 
@@ -39,14 +40,18 @@ function shop.tick(bot, id)
 	if not bot:IsAlive() or bot:IsIllusion() or bot:HasModifier("modifier_arc_warden_tempest_double") then return end
 	if now < state.next then return true end
 	state.next = now + 0.13
-	local owned, positions, free, stash = {}, {}, 9, false
+	local owned, positions, free, stash = {}, {}, 9, {}
 	for i=0,14 do
 		local item = bot:GetItemInSlot(i)
 		if item then
 			local name = item:GetName()
-			owned[name] = (owned[name] or 0) + 1
-			positions[name] = positions[name] or i
-			if i < 9 then free = free-1 else stash = true end
+			if i < 9 then
+				owned[name] = (owned[name] or 0) + 1
+				positions[name] = positions[name] or i
+				free = free-1
+			else
+				stash[name] = true
+			end
 		end
 	end
 	local team = bot:GetTeam()
@@ -81,12 +86,11 @@ function shop.tick(bot, id)
 			end
 		end
 	end
-	if stash then return travel(false) end
 	local first, needs = nil, {}
 	for _,name in ipairs(kit) do
 		if not positions[name] then
 			first = first or name
-			collect(name,owned,needs,0)
+			if collect(name,owned,stash,needs,0) then return travel(false) end
 		end
 	end
 	if not first then pending[id] = nil return end
