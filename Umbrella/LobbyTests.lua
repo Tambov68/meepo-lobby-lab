@@ -346,7 +346,6 @@ local localization = qLocalization.new({
 		dl_main = "Main Meepo only",
 		dl_unverified = "Exposure unconfirmed",
 		dl_clear = "Clear results",
-		lt_lab_page = "Meepo drills",
 		dl_native = "Umbrella",
 		dl_ours = "OpenAI Five",
 		dl_cosmic = "Cosmic Horrors",
@@ -364,10 +363,12 @@ local localization = qLocalization.new({
 		dl_idle = "Ready",
 		dl_demo = "Demo only. Place controllable enemy Bex near Meepo.",
 		dl_missing = "Settings or ability unavailable",
+		dl_restore_pending = "Some settings are unavailable. Retry Stop and restore",
 		dl_range = "Move Bex closer or heal Meepo",
 		dl_failed = "Cast unconfirmed",
 		dl_done = "Done · settings restored",
-		dl_hits = "HP loss / control",
+		dl_hits = "Hit / exposed",
+		dl_walk = "Walked out",
 		dl_wait = "Waiting",
 		dl_csv = "CSV to debug.log",
 		dl_hint = "Demo only. Bex targets the nearest healthy Meepo. Wait for cooldown. Do not issue orders.",
@@ -394,7 +395,7 @@ local localization = qLocalization.new({
 		lt_lab_off = "Stop and retreat",
 		lt_lab_equip = "Equip selected opponent",
 		lt_lab_all = "Equip all opponents",
-		lt_lab_prepare = "Level 30 + gear for both sides",
+		lt_lab_prepare = "Level 30 + scenario gear",
 		lt_personal = "My Meepo only · level 30 and gear",
 		lt_personal_tip = "Trains skills and grants Shard and Aghanim’s Blessing. Leaves bots unchanged.",
 		lt_train = "Unconfirmed skills or ability points left: %s",
@@ -408,9 +409,12 @@ local localization = qLocalization.new({
 		lt_lab_switch = "This opponent needs the other lobby. Start it from the main menu.",
 		lt_lab_request = "Command sent",
 		lt_revive_ok = "Enemy respawn confirmed",
+		lt_revive_alive = "All five opponents are already alive",
 		lt_revive_unknown = "Respawn sent. No visible confirmation",
 		lt_revive_fail = "Respawn not confirmed. Check local lobby",
-		lt_lab_detail = "Funds all bots once. Only requested enemies shop. Slots are checked automatically.",
+		lt_lab_detail = "Bots share the level and gold commands. Meepo and the selected opponent get gear. A team fight equips all five.",
+		lt_lab_equip_tip = "Only the chosen opponent shops. Arc Warden is selected automatically in his lobby.",
+		lt_lab_all_tip = "All five opponents shop in the team lobby. Only Arc Warden shops in his lobby.",
 		lt_lab_guide = "Five opponents on Dire. Pick Meepo on Radiant. Arc requires a separate match as Dire.",
 		lt_lab_guide2 = "Pick a drill, equip heroes, then start. Switch within the same roster.",
 		lt_lab_willow = "Dark Willow · Cursed Crown",
@@ -426,6 +430,7 @@ local localization = qLocalization.new({
 		lt_full = "No free slots. Level %s",
 		lt_level_fail = "Level not confirmed: %s",
 		lt_kit_missing = "Missing items: %s",
+		lt_kit_inactive = "Check backpack, stash and unconsumed upgrades · %s",
 		lt_equipped = "Meepo ready. Level %s",
 		lt_reached = "Current level %s",
 		lt_custom = "Override version",
@@ -447,6 +452,9 @@ local localization = qLocalization.new({
 		lt_timeout = "Host did not respond",
 		lt_timeout_create = "No lobby. Check version",
 		lt_cancelled = "Launch cancelled",
+		lt_auto_stopped = "Automatic start stopped. An existing lobby may remain open.",
+		lt_cancel_pending = "Waiting for Dota to confirm cancellation",
+		lt_cancel_unknown = "Cancellation unconfirmed. Check the lobby.",
 		lt_enable = "Enable controls",
 		lt_trace = "Meepo event log",
 
@@ -470,7 +478,6 @@ local localization = qLocalization.new({
 		dl_main = "Только главный Мипо",
 		dl_unverified = "Воздействие не подтверждено",
 		dl_clear = "Очистить результаты",
-		lt_lab_page = "Тесты Meepo",
 		dl_native = "Umbrella",
 		dl_ours = "OpenAI Five",
 		dl_cosmic = "Cosmic Horrors",
@@ -488,10 +495,12 @@ local localization = qLocalization.new({
 		dl_idle = "Готово",
 		dl_demo = "Нужен деморежим с управляемым вражеским Bex",
 		dl_missing = "Проверь настройки и способности",
+		dl_restore_pending = "Не все настройки доступны. Повтори «Стоп и возврат настроек»",
 		dl_range = "Подведи Bex ближе или вылечи Мипо",
 		dl_failed = "Каст не подтверждён",
 		dl_done = "Готово · настройки возвращены",
-		dl_hits = "Урон или контроль",
+		dl_hits = "Удар / угроза",
+		dl_walk = "Вышли",
 		dl_wait = "Ожидание",
 		dl_csv = "CSV в debug.log",
 		dl_hint = "Только деморежим. Bex бьёт ближайшего Мипо с HP выше 55%. Дождись отката и не отдавай приказы.",
@@ -518,7 +527,7 @@ local localization = qLocalization.new({
 		lt_lab_off = "Остановить и отвести на базу",
 		lt_lab_equip = "Выдать выбранному врагу",
 		lt_lab_all = "Раздать наборы всем врагам",
-		lt_lab_prepare = "Уровень 30 и сборки для боя",
+		lt_lab_prepare = "Уровень 30 и вещи по сценарию",
 		lt_personal = "Только мой Meepo · 30 уровень и сборка",
 		lt_personal_tip = "Прокачивает способности, выдаёт Shard и поглощённый Aghanim. Ботов не меняет.",
 		lt_train = "Проверь прокачку Meepo. Осталось очков: %s",
@@ -532,9 +541,12 @@ local localization = qLocalization.new({
 		lt_lab_switch = "Для этого противника нужен другой состав. Создай его из главного меню.",
 		lt_lab_request = "Команда отправлена",
 		lt_revive_ok = "Возрождение врагов подтверждено",
+		lt_revive_alive = "Все пять противников уже живы",
 		lt_revive_unknown = "Команда отправлена. Возрождение не видно",
 		lt_revive_fail = "Возрождение не подтверждено. Проверь лобби",
-		lt_lab_detail = "Золото получают все боты один раз. Закупаются только выбранные враги. Слоты проверяются автоматически.",
+		lt_lab_detail = "Уровень и золото получают все боты. Вещи получают Мипо и противник сценария. В общем бою закупается вся пятёрка.",
+		lt_lab_equip_tip = "Закупается только выбранный противник. В лобби Arc Warden получатель определяется автоматически.",
+		lt_lab_all_tip = "В лобби пятёрки закупаются все пять врагов. В лобби Arc Warden закупается только он.",
 		lt_lab_guide = "Против пятёрки бери Meepo за Свет. Для Arc нужен отдельный матч за Тьму.",
 		lt_lab_guide2 = "Выбери тест, подготовь героев и запусти сценарий. Внутри состава можно менять тест без перезапуска.",
 		lt_lab_willow = "Dark Willow · разведение клонов",
@@ -550,6 +562,7 @@ local localization = qLocalization.new({
 		lt_full = "Нет места. Уровень %s",
 		lt_level_fail = "Уровень не подтверждён: %s",
 		lt_kit_missing = "Не выданы: %s",
+		lt_kit_inactive = "Проверь рюкзак, тайник и непоглощённые улучшения · %s",
 		lt_equipped = "Meepo готов. Уровень %s",
 		lt_reached = "Текущий уровень %s",
 		lt_custom = "Версия вручную",
@@ -571,6 +584,9 @@ local localization = qLocalization.new({
 		lt_timeout = "Нет ответа хоста",
 		lt_timeout_create = "Нет ответа Dota",
 		lt_cancelled = "Запуск отменён",
+		lt_auto_stopped = "Автозапуск остановлен. Созданное лобби может остаться открытым.",
+		lt_cancel_pending = "Ждём подтверждения отмены от Dota",
+		lt_cancel_unknown = "Отмена не подтверждена. Проверь лобби.",
 		lt_enable = "Включить управление",
 		lt_trace = "Журнал событий Мипо",
 
@@ -640,9 +656,12 @@ end
 
 local phases = {
 	check = "lt_check", create = "lt_creating", dire = "lt_moving",
-	recover = "lt_recovering", start = "lt_starting"
+	recover = "lt_recovering", start = "lt_starting", cancel = "lt_cancel_pending"
 }
 local function show_launch()
+	local locked = launch.stage ~= "idle" or not ui.enable:Get()
+	ui.lab_choice:Disabled(locked)
+	ui.lab_start:Disabled(locked)
 	local key = phases[launch.stage] or launch.result or "lt_ready"
 	if launch.extended and launch.stage == "start" then key = "lt_host_pending" end
 	local text = L(key)
@@ -708,10 +727,18 @@ local function host_status()
 	}
 end
 
+local function practice_host()
+	local hero = Heroes.GetLocal()
+	if not hero or NPC.GetUnitName(hero) ~= "npc_dota_hero_meepo" or GameRules.GetGameMode() ~= 11 then return end
+	local host = host_status()
+	if not host.local_host or host.members ~= 1 or not (host.lab or host.arc) then return end
+	if Entity.GetTeamNum(hero) ~= (host.arc and 3 or 2) then return end
+	return host
+end
+
 local function finish(key)
 	launch = { stage = "idle", result = key, version = key == "lt_timeout_create" and launch.version or nil }
 	show_launch()
-	ui.lab_start:Disabled(not ui.enable:Get())
 	ui.cancel:Visible(false)
 	if key then notify(key) end
 end
@@ -722,7 +749,6 @@ local function submit(step)
 	launch.stage = step
 	launch.deadline = os.time() + 15
 	launch.poll = os.time() + 1
-	ui.lab_start:Disabled(true)
 	ui.cancel:Visible(true)
 	show_launch()
 	GC.SendMessage(packet.binary, id, packet.size)
@@ -756,17 +782,23 @@ local function inspect_lobby()
 	return tostring(data.lobby_id), enum(side, 1, "DOTA_GC_TEAM_BAD_GUYS"), data.state
 end
 
-local function native_action(recover)
+local function dispatch_host(cancel)
 	local play = play_panel()
-	if not play or not play:HasClass("LANLobby") or not play:HasClass("LobbyLeaderStart") then return end
+	if not play or not play:HasClass("LANLobby") then return end
+	if launch.stage~="cancel" and not play:HasClass("LobbyLeaderStart") then return end
 	local lobby = play:FindChildTraverse("Lobby")
 	if not lobby or not lobby:HasClass("LocalPlayerIsLeader") or (not launch.lab and not lobby:HasClass("LocalPlayerOnDire")) then return end
-	if play:HasClass("FindingMatch") ~= recover then return end
-	local button = play:FindChildTraverse(recover and "CancelSearch" or "PlayButton")
+	if play:HasClass("FindingMatch") ~= cancel then return end
+	local button = play:FindChildTraverse(cancel and "CancelSearch" or "PlayButton")
 	if not button or not button:IsVisible() or button:GetLayoutWidth() <= 0 then return end
-	if not recover and play:HasClass("PlayButtonHidden") then return end
-	local action = recover and "DOTACancelFindMatch" or "DOTAPlayButtonClicked"
-	local ok = Engine.RunScript('$.DispatchEvent("' .. action .. '");', play)
+	if not cancel and play:HasClass("PlayButtonHidden") then return end
+	local action = cancel and "DOTACancelFindMatch" or "DOTAPlayButtonClicked"
+	return Engine.RunScript('$.DispatchEvent("' .. action .. '");', play)
+end
+
+local function native_action(recover)
+	local ok = dispatch_host(recover)
+	if ok == nil then return end
 	if not ok then finish("lt_failed") return end
 	launch.stage = recover and "recover" or "start"
 	launch.deadline = os.time() + (recover and 15 or 60)
@@ -774,6 +806,59 @@ local function native_action(recover)
 	ui.cancel:Visible(true)
 	show_launch()
 	notify(recover and "lt_recovering" or "lt_starting")
+end
+
+local function cancel_launch()
+	local stage=launch.stage
+	if stage=="idle" or stage=="cancel" then return end
+	if Engine.IsInGame() then finish("lt_loaded") return end
+	if stage~="start" and stage~="recover" then finish("lt_auto_stopped") return end
+	launch.cancel_sent=stage=="recover"
+	launch.stage="cancel"
+	launch.deadline=os.time()+10
+	launch.poll=0
+	ui.cancel:Visible(false)
+	show_launch()
+end
+
+local function check_cancel(now)
+	if now<launch.poll then return end
+	launch.poll=now+1
+	if Engine.CanAcceptMatch() or not Engine.IsInLobby() then finish("lt_cancel_unknown") return end
+	local id,side,state=inspect_lobby()
+	if id~=nil and (not id or id~=launch.id or not side) then finish("lt_cancel_unknown") return end
+	if id and launch.cancel_sent and enum(state,0,"UI") then
+		local play=play_panel()
+		if play and play:HasClass("LANLobby") and not play:HasClass("FindingMatch") then
+			finish("lt_cancelled")
+			return
+		end
+	end
+	if now>=launch.deadline or state=="RUN" then finish("lt_cancel_unknown") return end
+	if id and not launch.cancel_sent and state=="SERVERSETUP" then
+		local sent=dispatch_host(true)
+		if sent==false then finish("lt_cancel_unknown") return end
+		launch.cancel_sent=sent==true
+	end
+	show_launch()
+end
+
+local function check_native_stop()
+	local was_idle = launch.idle_seen
+	launch.idle_seen = nil
+	if not Engine.IsInLobby() then return end
+	local id, side, state = inspect_lobby()
+	if id ~= launch.id or not side then return end
+	if state == "SERVERSETUP" then
+		launch.saw_setup = true
+		return
+	end
+	if state == "RUN" then launch.saw_setup = nil return end
+	if not launch.saw_setup or not enum(state, 0, "UI") then return end
+	local play = play_panel()
+	if not play or not play:HasClass("LANLobby") or play:HasClass("FindingMatch")
+		or not play:HasClass("LobbyLeaderStart") then return end
+	if was_idle then finish("lt_cancelled") else launch.idle_seen = true end
 end
 
 local function advance()
@@ -804,10 +889,10 @@ local function begin(lab)
 		finish("lt_failed")
 		return
 	end
-	launch = { lab = lab, mode = 11, title = lab and LAB_TITLE or ARC_TITLE, stage = "check", deadline = os.time() + 15, poll = os.time() + 1, version = version }
+	launch = { lab = lab, choice = ui.lab_choice:Get(), mode = 11, title = lab and LAB_TITLE or ARC_TITLE,
+		stage = "check", deadline = os.time() + 15, poll = os.time() + 1, version = version }
 	show_launch()
 	if Engine.IsInLobby() then
-		ui.lab_start:Disabled(true)
 		ui.cancel:Visible(true)
 		advance()
 	else
@@ -818,8 +903,9 @@ end
 function script.OnUpdateEx()
 	if launch.stage == "idle" then return end
 	if Engine.IsInGame() then finish("lt_loaded") return end
-	if not ui.enable:Get() or Engine.CanAcceptMatch() then finish("lt_cancelled") return end
 	local now = os.time()
+	if launch.stage=="cancel" then check_cancel(now) return end
+	if not ui.enable:Get() or Engine.CanAcceptMatch() or ui.lab_choice:Get()~=launch.choice then cancel_launch() return end
 	if now >= launch.deadline then
 		if launch.stage == "start" and Engine.IsInLobby() then
 			local id, dire, state = inspect_lobby()
@@ -836,7 +922,7 @@ function script.OnUpdateEx()
 	if now < launch.poll then return end
 	launch.poll = now + 1
 	show_launch()
-	if launch.stage == "start" then return end
+	if launch.stage == "start" then check_native_stop() return end
 	if Engine.IsInLobby() then
 		launch.empty_at = nil
 		advance()
@@ -889,21 +975,36 @@ local job
 local result = "idle"
 local progress_view = { key = "lt_quick" }
 
-local function owns(h, name)
-	if name == "aghanims_shard" and NPC.HasShard(h) then return true end
-	if name == "ultimate_scepter_2" then
-		return NPC.HasScepter(h) and not NPC.GetItem(h, "item_ultimate_scepter", true)
-			and not NPC.GetItem(h, "item_ultimate_scepter_2", true)
-	end
-	if NPC.GetItem(h, "item_" .. name, true) then return true end
-	return false
+local function has_blessing(h)
+	return NPC.HasScepter(h) and not NPC.GetItem(h, "item_ultimate_scepter", false)
+		and not NPC.GetItem(h, "item_ultimate_scepter_2", false)
 end
 
-local function room(h)
-	for slot = 0, 8 do
-		if not NPC.GetItemByIndex(h, slot) then return true end
+local function active_items(h)
+	local active, free = {}, false
+	for slot = 0, 5 do
+		local item = NPC.GetItemByIndex(h, slot)
+		if item then active[Ability.GetName(item)] = true else free = true end
 	end
-	return false
+	return active, free
+end
+
+local function kit_state(h, active, name)
+	local item = "item_" .. name
+	if name == "ultimate_scepter_2" then
+		if has_blessing(h) then return "ready" end
+		if NPC.GetItem(h, item, false) or NPC.GetItem(h, "item_recipe_ultimate_scepter_2", false) then return "inactive" end
+		if active.item_ultimate_scepter then return "recipe" end
+		if NPC.GetItem(h, "item_ultimate_scepter", false) then return "inactive" end
+	elseif name == "aghanims_shard" then
+		if NPC.GetItem(h, item, false) then return "inactive" end
+		if NPC.HasShard(h) then return "ready" end
+	elseif active[item] then
+		return "ready"
+	elseif NPC.GetItem(h, item, false) then
+		return "inactive"
+	end
+	return "missing"
 end
 
 local function progress_text()
@@ -926,7 +1027,8 @@ local function start_kit(target, items)
 	if not available() then notify("lt_locked") return end
 	local h = Heroes.GetLocal()
 	if items and NPC.GetUnitName(h) ~= "npc_dota_hero_meepo" then notify("lt_meepo_only") return end
-	job = { hero = h, target = target, items = items, slot = 1, due = 0, skipped = {} }
+	job = { hero = h, match = GameRules.GetMatchID(), lobby = GameRules.GetLobbyID(),
+		target = target, items = items, slot = 1, due = 0, skipped = {} }
 	progress("lt_kbusy")
 end
 
@@ -936,7 +1038,7 @@ local function train_meepo(j, h, now)
 	if j.wait_skill then
 		local a = NPC.GetAbility(h, j.wait_skill)
 		if points >= j.points and (not a or Ability.GetLevel(a) <= j.rank) then
-			if now < j.timeout then return true end
+			if now < j.timeout then j.due = math.min(j.timeout, now + 0.1) return true end
 			j.skipped[j.wait_skill] = true
 		end
 		j.wait_skill = nil
@@ -969,7 +1071,8 @@ end
 local function run_kit()
 	local j = job
 	if not j then return end
-	if not ui.enable:Get() or Heroes.GetLocal() ~= j.hero then
+	if not ui.enable:Get() or not Engine.IsInGame() or not Engine.IsInLobby() or Heroes.GetLocal() ~= j.hero
+		or GameRules.GetMatchID() ~= j.match or GameRules.GetLobbyID() ~= j.lobby then
 		job = nil
 		progress("lt_aborted")
 		return
@@ -977,6 +1080,7 @@ local function run_kit()
 	local now = GameRules.GetGameTime()
 	if now < j.due or GameRules.IsPaused() then return end
 	if not available() then job = nil progress("lt_locked") return end
+	if not practice_host() then job = nil progress("lt_lab_only") return end
 	local h = j.hero
 	local level = math.floor(NPC.GetCurrentLevel(h))
 	local function dispatch(command, delay)
@@ -985,48 +1089,52 @@ local function run_kit()
 		Engine.ExecuteCommand(command)
 	end
 	if level < j.target then
-        if j.before and level <= j.before then
-            job = nil
-            progress("lt_level_fail", level .. "/" .. j.target)
-            return
-        end
-        j.before = level
-        dispatch("dota_hero_level " .. (j.target - level), 1.5)
-        return
-    end
-    if j.items then
-		if train_meepo(j, h, now) then return end
-		local kit = j.items
-		while j.slot <= #kit and owns(h, kit[j.slot]) do
-			j.slot = j.slot + 1
-			j.pending = nil
+		if j.before and level <= j.before then
+			job = nil
+			progress("lt_level_fail", level .. "/" .. j.target)
+			return
 		end
-		local name = kit[j.slot]
-		if name then
-			if j.pending then
-				if now < j.pending then j.due = now + 0.15 return end
-				j.missed = (j.missed and j.missed .. ", " or "") .. (name)
-				j.pending = nil
-				j.slot = j.slot + 1
+		j.before = level
+		dispatch("dota_hero_level " .. (j.target - level), 1.5)
+		return
+	end
+	if j.items then
+		if train_meepo(j, h, now) then return end
+		local active, free = active_items(h)
+		while j.slot <= #j.items do
+			local name = j.items[j.slot]
+			local state = kit_state(h, active, name)
+			if state ~= "ready" and j.pending and now < j.pending then
+				j.due = now + 0.15
 				return
 			end
-			if not room(h) and name ~= "aghanims_shard" then
-				job = nil
-				progress("lt_full", tostring(level))
+			if not j.pending and (state == "missing" or state == "recipe") then
+				if not free and name ~= "aghanims_shard" then
+					job = nil
+					progress("lt_full", tostring(level))
+					return
+				end
+				j.pending = now + 1.6
+				if state == "recipe" then name = "recipe_ultimate_scepter_2" end
+				dispatch("dota_create_item item_" .. name, 0.25)
 				return
 			end
-			j.pending = now + 1.6
-			if name == "ultimate_scepter_2" and NPC.GetItem(h, "item_ultimate_scepter", true) then
-				name = "recipe_ultimate_scepter_2"
-			end
-			dispatch("dota_create_item item_" .. name, 0.25)
+			j.slot, j.pending = j.slot + 1, nil
+		end
+		local issues, inactive = {}, false
+		for _, name in ipairs(j.items) do
+			local state = kit_state(h, active, name)
+			if state ~= "ready" then issues[#issues+1] = name end
+			if state == "inactive" then inactive = true end
+		end
+		if #issues > 0 then
+			job = nil
+			progress(inactive and "lt_kit_inactive" or "lt_kit_missing", table.concat(issues, ", "))
 			return
 		end
 	end
 	job = nil
-	if j.missed then
-		progress("lt_kit_missing", j.missed)
-	elseif j.items and Hero.GetAbilityPoints(h) > 0 then
+	if j.items and Hero.GetAbilityPoints(h) > 0 then
 		progress("lt_train", tostring(Hero.GetAbilityPoints(h)))
 	else
 		progress(j.items and "lt_equipped" or "lt_reached", tostring(level))
@@ -1091,21 +1199,19 @@ do
 		arc = { name = "arc_warden", items = {"item_travel_boots", "item_mjollnir", "item_bloodthorn", "item_hurricane_pike", "item_black_king_bar", "item_sheepstick"} },
 	}
 	local choices = { "willow", "lina", "shaker", "legion", "qop", "mixed", "arc" }
-	local recipients = {"willow", "lina", "shaker", "legion", "qop", "arc"}
+	local recipients = {"willow", "lina", "shaker", "legion", "qop"}
 	local function selected()
 		return choices[ui.lab_choice:Get() + 1]
 	end
+	local function recipient()
+		if selected()=="arc" then return "arc" end
+		return recipients[ui.lab_recipient:Get()]
+	end
 	local function training(choice)
 		if not ready() then return false end
-		local hero = Heroes.GetLocal()
-		local host = host_status()
-		if not hero or NPC.GetUnitName(hero) ~= "npc_dota_hero_meepo" or GameRules.GetGameMode() ~= 11
-			or not host.local_host or host.members ~= 1 or not (host.lab or host.arc) then
-			notify("lt_lab_only")
-			return false
-		end
+		local host = practice_host()
+		if not host then notify("lt_lab_only") return false end
 		if choice and ((choice == "arc") ~= host.arc) then notify("lt_lab_switch") return false end
-		if Entity.GetTeamNum(hero) ~= (host.arc and 3 or 2) then notify("lt_lab_only") return false end
 		return true
 	end
 
@@ -1182,6 +1288,7 @@ do
 		if not cv then notify("lt_shop_fail") return end
 		local arc = Entity.GetTeamNum(Heroes.GetLocal()) == 3
 		local now = GameRules.GetGameTime()
+		if arc and not key then key="arc" end
 		local g = { match=GameRules.GetMatchID(), start=now, due=now+0.3, active=true, key=key or "all", changed=not Bots.funded and not ConVar.GetBool(cv), targets={} }
 		for id in pairs(profiles) do
 			if (id == "arc") == arc and (not key or key == id) then
@@ -1196,6 +1303,19 @@ do
 		Bots.gear = g
 		if g.changed then Engine.ExecuteCommand("sv_cheats 1") end
 		return true
+	end
+	function Bots.refresh_checks(inv, now)
+		now = now or (inv and GameRules.GetGameTime())
+		for id in pairs(Bots.checks) do
+			local r = inv and inv[id]
+			if r and r.visible then
+				r.at = now
+				Bots.checks[id] = r
+			else
+				Bots.checks[id] = {visible=false}
+			end
+		end
+		return Bots.checks
 	end
 	function Bots.check_gear()
 		local g = Bots.gear
@@ -1225,18 +1345,13 @@ do
 			g.sent = now
 			return
 		end
-		local inv = Bots.lab_inventory()
+		local checks = Bots.refresh_checks(Bots.lab_inventory(), now)
 		local lines, done = {}, true
 		for _,id in ipairs(choices) do
 			if g.targets[id] then
-				local r = inv and inv[id]
-				if r and r.visible then
-					r.at = now
-					Bots.checks[id] = r
-				end
-				local last = Bots.checks[id]
-				if not last.complete then done = false end
-				lines[#lines+1] = profiles[id].name .. " " .. (last.count and last.count .. "/6" or L("lt_lab_hidden"))
+				local r = checks[id]
+				if not r.visible or not r.complete then done = false end
+				lines[#lines+1] = profiles[id].name .. " " .. (r.visible and r.count .. "/6" or L("lt_lab_hidden"))
 			end
 		end
 		local summary = table.concat(lines, "\n")
@@ -1271,15 +1386,31 @@ do
 		local q=Bots.rounds
 		q[key]=q[key] or {runs=0,deaths=0,time=0}
 		q[key].runs=q[key].runs+1
+		q.at,q.score=nil,nil
 		q.active,q.start=key,GameRules.GetGameTime()
 		return true
 	end
+	local function finish_respawn(key)
+		local r=Bots.revive
+		if not r then return end
+		Bots.revive=nil
+		if r.changed and Engine.IsInGame() and GameRules.GetMatchID()==r.match then
+			Engine.ExecuteCommand("sv_cheats 0")
+		end
+		if r.action=="respawn" then Bots.revive_status=key end
+		if key then notify(key) end
+	end
 	function Bots.death(e)
 		local q=Bots.rounds
-		if not q or not q.active or not e or not e.target or not Engine.IsInGame() or q.match~=GameRules.GetMatchID() then return end
+		local r=Bots.revive
+		local replay=r and r.replay
+		if not replay and (not q or not q.active) then return end
+		local match=replay and r.match or q.match
+		if not e or not e.target or not Engine.IsInGame() or match~=GameRules.GetMatchID() then return end
 		local main,u=Heroes.GetLocal(),e.target
 		if not main or not Entity.IsEntity(u) or not Entity.IsNPC(u) or NPC.GetUnitName(u)~="npc_dota_hero_meepo" or NPC.IsIllusion(u) then return end
 		if u~=main and (not NPC.IsMeepoClone(u) or Hero.GetPlayerID(u)~=Hero.GetPlayerID(main)) then return end
+		if replay then finish_respawn(r.failure) return end
 		local now=GameRules.GetGameTime()
 		local source=e.source
 		local killer=source and Entity.IsEntity(source) and Entity.IsNPC(source) and NPC.GetUnitName(source) or "-"
@@ -1308,44 +1439,50 @@ do
 		if q.last then lines[#lines+1]=L("lt_death").." · "..q.last end
 		Render.CenteredNotification(table.concat(lines,"\n"),9)
 	end
-	local function finish_respawn(key)
-		local r=Bots.revive
-		if not r then return end
-		Bots.revive=nil
-		if r.changed and Engine.IsInGame() and GameRules.GetMatchID()==r.match then
-			Engine.ExecuteCommand("sv_cheats 0")
-		end
-		if r.action=="respawn" then Bots.revive_status=key end
-		if key then notify(key) end
+	local function stop_disabled_round()
+		local q = Bots.rounds
+		if not q or not q.active or not Engine.IsInGame() or not Engine.IsInLobby() then return end
+		if q.match ~= GameRules.GetMatchID() or not available() then return end
+		local host = practice_host()
+		if not host or (q.active == "arc") ~= host.arc then return end
+		last_command = 'say "!meepotest off"'
+		Engine.ExecuteCommand(last_command)
 	end
 	function Bots.cancel_pending()
+		if not ui.enable:Get() then stop_disabled_round() end
 		stop_round()
 		finish_respawn(nil)
 		Bots.clear()
 	end
 	local function opponents()
 		local team=Entity.GetTeamNum(Heroes.GetLocal())
+		local now=GameRules.GetGameTime()
 		local list={}
 		for _,player in ipairs(Players.GetAll() or {}) do
 			local info=Player.GetPlayerData(player)
 			local side=Entity.GetTeamNum(player)
 			if info and info.fakeClient and side==5-team then
-				local data=Player.GetTeamData(player)
 				local hero=Player.GetAssignedHero(player)
-				local valid=hero and Entity.IsEntity(hero)
-				local due=data and data.respawnTime
-				local alive
-				if valid and not Entity.IsDormant(hero) then
-					alive=Entity.IsAlive(hero)
-				elseif data and data.selected_hero_id and data.selected_hero_id>0 and type(due)=="number" then
-					alive=due<0
-				end
-				if alive~=nil then
-					list[#list+1]={id=Player.GetPlayerID(player),alive=alive,due=due or 0}
+				if hero and Entity.IsEntity(hero) then
+					local alive,due=Entity.IsAlive(hero),Hero.GetRespawnTime(hero)
+					if type(due)~="number" or not (due>-math.huge and due<math.huge) then due=nil end
+					if Entity.IsDormant(hero) then
+						if not due then alive=nil elseif due>=now then alive=false end
+					end
+					if alive~=nil then
+						list[#list+1]={id=Player.GetPlayerID(player),alive=alive,due=due or 0}
+					end
 				end
 			end
 		end
 		return list
+	end
+	local function all_opponents_alive(r)
+		local alive = 0
+		for _,row in ipairs(opponents()) do
+			if row.alive then alive=alive+1 else r.dead[row.id]=row.due end
+		end
+		return alive==5
 	end
 	local function request_server(action,replay)
 		if busy() then notify("lt_b_wait") return end
@@ -1361,19 +1498,25 @@ do
 			notify("lt_waiting")
 		end
 		local r={replay=replay,action=action,failure=failure,match=GameRules.GetMatchID(),changed=not ConVar.GetBool(cv),start=os.time(),dead={}}
-		Bots.revive=r
 		if action=="respawn" then
-			for _,row in ipairs(opponents()) do
-				if not row.alive then r.dead[row.id]=row.due end
+			if not replay and all_opponents_alive(r) then
+				Bots.revive_status = "lt_revive_alive"
+				notify("lt_revive_alive")
+				return
 			end
 			Bots.revive_status="waiting"
 		end
+		Bots.revive=r
 		if r.changed then Engine.ExecuteCommand("sv_cheats 1") end
 	end
 	function Bots.check_respawn()
 		local r=Bots.revive
 		if not r then return end
-		if not Engine.IsInGame() or not ui.enable:Get() or GameRules.GetMatchID()~=r.match or not training() then
+		if not Engine.IsInGame() or not ui.enable:Get() or GameRules.GetMatchID()~=r.match or not training(r.replay) then
+			finish_respawn(r.failure)
+			return
+		end
+		if r.replay and (selected()~=r.replay or not Entity.IsAlive(Heroes.GetLocal())) then
 			finish_respawn(r.failure)
 			return
 		end
@@ -1381,10 +1524,13 @@ do
 		if not r.sent then
 			local cv=ConVar.Find("sv_cheats")
 			if cv and ConVar.GetBool(cv) and not GameRules.IsPaused() then
-				if (r.replay and not server("hold_allies")) or not server(r.action) then finish_respawn(r.failure) return end
+				local alive = r.action=="respawn" and all_opponents_alive(r)
+				if alive and not r.replay then finish_respawn("lt_revive_alive") return end
+				if r.replay and not server("hold_allies") then finish_respawn(r.failure) return end
+				if not alive and not server(r.action) then finish_respawn(r.failure) return end
 				r.sent=now
 				r.sent_at=GameRules.GetGameTime()
-				if r.action=="respawn" then Bots.revive_status="sent" else notify("lt_lab_request") end
+				if r.action=="respawn" then Bots.revive_status=alive and "lt_revive_alive" or "sent" else notify("lt_lab_request") end
 			elseif now-r.start>=3 then finish_respawn(r.failure) end
 			return
 		end
@@ -1398,13 +1544,11 @@ do
 		if GameRules.IsPaused() or (r.checked and elapsed-r.checked<0.25) then return end
 		r.checked=elapsed
 		if r.replay then
-			local hero=Heroes.GetLocal()
 			local ready_count=0
 			for _,row in ipairs(opponents()) do
 				if row.alive then ready_count=ready_count+1 end
 			end
-			if not Entity.IsAlive(hero) or selected()~=r.replay then finish_respawn(r.failure)
-			elseif elapsed>=2 and ready_count==5 then
+			if elapsed>=2 and ready_count==5 then
 				finish_respawn(nil)
 				if play_round(r.replay) then notify("lt_lab_request") end
 			elseif elapsed>=7 then finish_respawn(r.failure) end
@@ -1450,19 +1594,22 @@ do
 		if GameRules.IsPaused() then notify("lt_paused") return end
 		if job or busy() then notify("lt_b_wait") return end
 		if not ConVar.Find("sv_cheats") then notify("lt_shop_fail") return end
-		if send("dota_bot_give_level 29", true) and equip() then start_kit(30, late) end
+		if key=="mixed" then key=nil end
+		if send("dota_bot_give_level 29", true) and equip(key) then start_kit(30, late) end
 	end
 	function Bots.lab_status()
-		return { scenarios = #choices, selected = selected(), recipient = recipients[ui.lab_recipient:Get()] or "follow",
+		return { scenarios = #choices, selected = selected(), recipient = recipient() or "follow",
+			page = ui.lab_page:Name(), waves = ui.waves:Get(), build_input = ui.version:Get(),
 			installed = ui.lab_start ~= nil and ui.lab_choice ~= nil and ui.lab_recipient ~= nil }
 	end
 	function Bots.lab_menu(tab)
-		local page = tab:Create("lt_lab_page")
+		local page = tab:Create("Meepo Tests")
+		ui.lab_page = page
 		local play = page:Create("lt_lab_play", Enum.GroupSide.Left)
 		local kit = page:Create("lt_lab_kit", Enum.GroupSide.Right)
 		ui.enable = play:Switch("lt_enable", true, "\u{f011}")
 		local settings = ui.enable:Gear("lt_settings")
-		ui.meepoTrace = settings:Switch("lt_trace", true)
+		ui.meepoTrace = settings:Switch("lt_trace", false)
 		ui.waves=play:Switch("lt_waves",true)
 		ui.waves:ToolTip("lt_waves_tip")
 		ui.waves:SetCallback(function()
@@ -1473,13 +1620,13 @@ do
 		ui.custom:SetCallback(function() ui.version:Disabled(not ui.custom:Get()) end, true)
 		local labels = {}
 		for i, key in ipairs(choices) do labels[i] = "lt_lab_" .. key end
-		ui.lab_choice = track(play:Combo("lt_lab_choice", labels, 0))
+		ui.lab_choice = play:Combo("lt_lab_choice", labels, 0)
 		ui.lab_start = play:Button("lt_lab_launch", function()
 			local arc = selected() == "arc"
 			begin(not arc)
 		end)
 		ui.lab_start:ToolTip("lt_lab_guide")
-		ui.cancel = play:Button("lt_cancel", function() finish("lt_cancelled") end)
+		ui.cancel = play:Button("lt_cancel", cancel_launch)
 		ui.cancel:Visible(false)
 		ui.status = play:Label("lt_ready", "\u{f05a}")
 		ui.progress = kit:Label("lt_quick", "\u{f05a}")
@@ -1495,17 +1642,27 @@ do
 		tracked_button(kit, "lt_lab_prepare", "\u{f0e7}", function() prepare_drill(selected()) end):ToolTip("lt_lab_detail")
 		tracked_button(kit, "lt_personal", "\u{f007}", function()
 			if not training() then return end
+			if Bots.revive and Bots.revive.replay then notify("lt_b_wait") return end
 			if GameRules.IsPaused() then notify("lt_paused") return end
 			start_kit(30, late)
 		end):ToolTip("lt_personal_tip")
-		local recipients_ui = { "lt_lab_follow", "Dark Willow", "Lina", "Earthshaker", "Legion Commander", "Queen of Pain", "Arc Warden" }
+		local recipients_ui = { "lt_lab_follow", "Dark Willow", "Lina", "Earthshaker", "Legion Commander", "Queen of Pain" }
 		ui.lab_recipient = track(kit:Combo("lt_lab_recipient", recipients_ui, 0))
+		local saved_recipient = ui.lab_recipient:Get()
+		if saved_recipient<0 or saved_recipient>#recipients then ui.lab_recipient:Set(0) end
+		ui.lab_choice:SetCallback(function()
+			if launch.choice and ui.lab_choice:Get()~=launch.choice then cancel_launch() end
+			local key=selected()
+			local r=Bots.revive
+			if r and r.replay and key~=r.replay then finish_respawn(r.failure) end
+			ui.lab_recipient:Visible(key~="arc")
+		end, true)
 		tracked_button(kit, "lt_lab_equip", "\u{f290}", function()
-			local key = recipients[ui.lab_recipient:Get()] or selected()
+			local key = recipient() or selected()
 			if key == "mixed" then notify("lt_lab_pick") return end
 			request("give_" .. key, key)
-		end):ToolTip("lt_lab_detail")
-		tracked_button(kit, "lt_lab_all", "\u{f0c0}", function() request("give_items") end):ToolTip("lt_lab_detail")
+		end):ToolTip("lt_lab_equip_tip")
+		tracked_button(kit, "lt_lab_all", "\u{f0c0}", function() request("give_items") end):ToolTip("lt_lab_all_tip")
 		tracked_button(kit, "lt_lab_verify", "\u{f002}", verify):ToolTip("lt_verify_tip")
 	end
 
@@ -1519,17 +1676,19 @@ local function switches()
 end
 local function roster()
 	local main = Heroes.GetLocal()
-	if not main or not Players.GetLocal() then return end
+	if not main or not Players.GetLocal() or NPC.IsIllusion(main) or NPC.GetUnitName(main) ~= "npc_dota_hero_meepo" then return end
 	local units, enemy = {}, nil
 	local id = Player.GetPlayerID(Players.GetLocal())
 	for _, h in ipairs(Heroes.GetAll()) do
-		local name = NPC.GetUnitName(h)
-		if name == "npc_dota_hero_bex" and Entity.GetTeamNum(h) ~= Entity.GetTeamNum(main) then
-			if enemy then return end
-			enemy = h
-		elseif name == "npc_dota_hero_meepo" and Hero.GetPlayerID(h) == id then
-			units[#units + 1] = h
-		else return end
+		if not NPC.IsIllusion(h) then
+			local name = NPC.GetUnitName(h)
+			if name == "npc_dota_hero_bex" and Entity.GetTeamNum(h) ~= Entity.GetTeamNum(main) then
+				if enemy then return end
+				enemy = h
+			elseif name == "npc_dota_hero_meepo" and Hero.GetPlayerID(h) == id and (h == main or NPC.IsMeepoClone(h)) then
+				units[#units + 1] = h
+			else return end
+		end
 	end
 	return enemy, units
 end
@@ -1569,6 +1728,13 @@ local function writePriority(p,names)
 	for k,name in ipairs(names) do if p[k]~=name then p[k]=name end end
 	for k=length,#names+1,-1 do p[k]=nil end
 end
+local function same_priority(p,names)
+	if #p~=#names then return false end
+	for i,name in ipairs(names) do
+		if p[i]~=name then return false end
+	end
+	return true
+end
 local function applyBex()
 	local root=db and db.dodger
 	if not root or not root.custom_settings or not root.global_priority then return false end
@@ -1589,8 +1755,11 @@ local function applyBex()
 			if not name then break end
 			if not seen[name] then names[#names+1]=name seen[name]=true end
 		end
-		backup.priorities[spells[i]]={before=readPriority(p),applied=names}
-		writePriority(p,names)
+		local before=readPriority(p)
+		if not same_priority(before,names) then
+			backup.priorities[spells[i]]={before=before,applied=names}
+			writePriority(p,names)
+		end
 
 	end
 	return true
@@ -1637,46 +1806,60 @@ local function report(text)
 end
 local function restore()
 	local old = db and db.lobby_dodger_restore
-	if not old then return end
+	if not old then return true end
 	local n,o,d = switches()
-	if not n or not o or not d then return end
+	local pending=false
 	if old.priorities then
-		local settings=db.dodger and db.dodger.custom_settings
-		settings=settings or {}
-		for name,saved in pairs(old.priorities) do
-			local entry=settings[name]
-			if entry and entry.priority then
-				local current=readPriority(entry.priority)
-				local same=#current==#saved.applied
-				for i,value in ipairs(current) do
-					if value~=saved.applied[i] then same=false break end
+		local settings=db.dodger and db.dodger.custom_settings or {}
+		for _,name in ipairs(spells) do
+			local saved=old.priorities[name]
+			if saved then
+				local entry=settings[name]
+				if not entry or not entry.priority then
+					pending=true
+				else
+					if same_priority(readPriority(entry.priority),saved.applied) then
+						writePriority(entry.priority,saved.before)
+					end
+					old.priorities[name]=nil
 				end
-				if same then writePriority(entry.priority,saved.before) end
 			end
 		end
 	end
-	if n:Get() == old.set_n then n:Set(old.n) end
-	if d:Get() == old.set_d then d:Set(old.d) end
-	if o:Get() == old.set_o then o:Set(old.o) end
+	local function restore_switch(key,widget)
+		local applied=old["set_"..key]
+		if old[key]==nil then return end
+		if old[key]~=applied then
+			if not widget then pending=true return end
+			if widget:Get()==applied then widget:Set(old[key]) end
+		end
+		old[key]=nil
+		old["set_"..key]=nil
+	end
+	restore_switch("n",n)
+	restore_switch("d",d)
+	restore_switch("o",o)
+	if pending then return false end
 	db.lobby_dodger_restore = nil
+	return true
 end
 function DL.stop(reason)
 	DL.job = nil
-	restore()
-	report(reason)
+	report(restore() and reason or L("dl_restore_pending"))
 end
 local function demo()
 	return ui.enable:Get() and available() and Engine.GetLevelNameShort():sub(1,10) == "hero_demo_"
 end
 function DL.start(mode,spell,count,mainOnly,priority)
 	if DL.job then return end
+	if not restore() then report(L("dl_restore_pending")) return end
 	if not demo() or GameRules.IsPaused() then report(L("dl_demo")) return end
 	local h, units = roster()
 	if not h or #units == 0 or not NPC.IsControllableByPlayer(h,Player.GetPlayerID(Players.GetLocal())) then
 		report(L("dl_demo")) return
 	end
 	local n,o,d = switches()
-	if not n or not o or not d or not db or db.lobby_dodger_restore then report(L("dl_missing")) return end
+	if not n or not o or not d or not db then report(L("dl_missing")) return end
 	local use_n, use_o = mode==1 or mode==4,mode>=3
 	db.lobby_dodger_restore = {n=n:Get(),o=o:Get(),d=d:Get(),set_n=use_n,set_o=use_o,set_d=use_o}
 	if priority and mode==1 and spell<=2 and not applyBex() then DL.stop(L("dl_missing")) return end
@@ -1723,10 +1906,13 @@ local function beginCast(j,now)
 	end
 	j.approach=nil
 	j.a,j.at,j.point,j.watch,j.confirmed,j.cast_at = a,now,origin(target),{},false,nil
-	j.radius = Ability.GetLevelSpecialValueFor(a,"impact_radius",-1) or 0
-	j.delay = Ability.GetLevelSpecialValueFor(a,"projectile_travel_time",-1) or 0
-	j.mana = NPC.GetMana(j.h)
-	j.friendly=friendly
+	local radius_key = ult and "damage_radius" or friendly and "tentacle_range" or "impact_radius"
+	j.radius = Ability.GetLevelSpecialValueFor(a,radius_key,-1) or 0
+	j.delay = ult and (Ability.GetLevelSpecialValueFor(a,"transform_duration",-1) or 0)
+		or friendly and 0 or (Ability.GetLevelSpecialValueFor(a,"projectile_travel_time",-1) or 0)
+	j.moving=friendly or ult
+	j.duration=j.moving and (Ability.GetLevelSpecialValueFor(a,"duration",-1) or 0) or 0
+	j.center=j.moving and origin(j.h) or j.point
 	j.profile = profile()
 	if j.verify then
 		local order=j.profile.bex[j.spell] or {}
@@ -1738,17 +1924,18 @@ local function beginCast(j,now)
 	end
 	if j.mode==1 and j.profile[j.spell]==0 then DL.stop(L("dl_missing")) return end
 	for _,u in ipairs(j.units) do
-		if readyUnit(u) then
+		if (not j.mainOnly or u==Heroes.GetLocal()) and readyUnit(u) then
 			local p=origin(u)
-			local gap=distance2(p,j.point)
+			local gap=distance2(p,j.center)
 			local row={priority=table.concat(j.profile.bex[j.spell] or {}," > "),mode=modes[j.mode],spell=j.spell,trial=DL.round+1,unit=Entity.GetIndex(u),main=u==Heroes.GetLocal(),target=u==target,
 				start=now,hp=Entity.GetHealth(u),gap=math.floor(gap),damage=0,orders=0,action="-",reaction=-1,control="-",movement=0}
 			local dig=NPC.GetAbility(u,"meepo_petrify")
 			local blink=NPC.GetItem(u,"item_blink",true) or NPC.GetItem(u,"item_swift_blink",true)
 				or NPC.GetItem(u,"item_arcane_blink",true) or NPC.GetItem(u,"item_overwhelming_blink",true)
-			row.dig_ready=dig and Ability.IsCastable(dig,NPC.GetMana(u)) or false
+			row.dig,row.dig_attempt=false,false
+			row.dig_ready=dig and Ability.GetCooldown(dig)<=0 and Ability.IsCastable(dig,NPC.GetMana(u)) or false
 			row.blink_ready=blink and Ability.IsCastable(blink,NPC.GetMana(u)) or false
-			j.watch[u]={p=p,row=row,low=row.hp,dig=dig,blink=blink}
+			j.watch[u]={p=p,prev=p,row=row,low=row.hp,dig=dig,dig_available=row.dig_ready,blink=blink,hull=NPC.GetHullRadius(u) or 0}
 		end
 	end
 	report(string.format("%s · %d/%d",modes[j.mode],DL.round+1,j.total))
@@ -1763,6 +1950,10 @@ local function react(w,action)
 		w.row.action=action
 	end
 end
+local function confirmDig(w)
+	w.row.dig_attempt,w.row.dig=true,true
+	react(w,"Dig")
+end
 local MT = {}
 do
     local S,previous,logger
@@ -1771,7 +1962,7 @@ do
         logger:info("match="..tostring(S.match or "-").." "..line)
     end
     function MT.ready()
-        if ui.meepoTrace and ui.meepoTrace:Get() then write("loaded v3 death_window=8") end
+        if ui.meepoTrace and ui.meepoTrace:Get() then write("loaded v4 death_window=8") end
     end
     function MT.reset()
         S = {units={}, rows={}, total=0, next=0, roster=0}
@@ -1845,14 +2036,17 @@ do
             r.nextHP=t+0.5
         end
         r.live=x
-        local v=type(OpenAIFiveMeepoTelemetry)=="table" and OpenAIFiveMeepoTelemetry
         if x.main then
-            S.config=type(v)=="table" and v.hero==id and v.match==S.match and v.at<=t and t-v.at<=0.35 and v or nil
+            local v=type(OpenAIFiveMeepoTelemetry)=="table" and OpenAIFiveMeepoTelemetry
+            S.config=v and v.hero==id and v.match==S.match
+                and type(v.at)=="number" and v.at<=t and t-v.at<=0.35
+                and type(v.anchor)=="string" and type(v.settings)=="string" and v or nil
         end
     end
     local function queueDeath(r,t)
         if not S.pending then
-            local d={at=t,units={},config=S.config,kills={}}
+            local v=S.config
+            local d={at=t,units={},config=v and v.at<=t and t-v.at<=0.35 and v or nil,kills={}}
             for _,other in pairs(S.units) do
                 d.units[#d.units+1]={r=other,x=other.live,history=other.history,order=other.order,id=other.id}
             end
@@ -1875,8 +2069,8 @@ do
         local v=d.config
         local group=string.format("DEATH at=%.3f ",d.at)
         local summary=group..(v and ("anchor="..v.anchor.." "..v.settings) or "anchor=unknown")
-        local w=switches()
-        summary=summary.." umbrella_dodge="..(w and tostring(w:Get()) or "unknown")
+        local native=switches()
+        summary=summary.." umbrella_dodge="..(native and tostring(native:Get()) or "unknown")
         S.lastDeath=summary
         write(summary)
         local events={}
@@ -1932,14 +2126,11 @@ do
         S.rows[#S.rows+1]=line
         write(line)
     end
-    function MT.call(fn,...)
-        return fn(...)
-    end
     function MT.finish(reason)
         if S.main then
-            MT.call(MT.dump)
-            for _,r in pairs(S.units) do MT.call(MT.flush,r) end
-            MT.call(write,"end reason="..reason.." events="..S.total)
+            MT.dump()
+            for _,r in pairs(S.units) do MT.flush(r) end
+            write("end reason="..reason.." events="..S.total)
             previous={lastDeath=S.lastDeath,match=S.match,rows=S.rows,total=S.total}
         end
         MT.reset()
@@ -2010,7 +2201,7 @@ do
             local id=Hero.GetPlayerID(main)
             if not id or id<0 then return end
             local list={[main]=S.units[main] or {u=main}}
-            for _,u in ipairs(Heroes.GetAll()) do
+            for _,u in ipairs(Heroes.GetAll() or {}) do
                 if valid(u) and NPC.GetUnitName(u)=="npc_dota_hero_meepo" and NPC.IsMeepoClone(u)
                     and Hero.GetPlayerID(u)==id and not NPC.IsIllusion(u) then
                     list[u]=S.units[u] or {u=u}
@@ -2022,30 +2213,74 @@ do
                 write("begin hero="..label(main))
             end
             S.main,S.units,S.roster=main,list,t+0.35
-            MT.call(home,t)
+            home(t)
         end
         for _,r in pairs(S.units) do
             if r.hit and t-r.hitAt>=0.25 then MT.flush(r) end
-            MT.call(sample,r)
+            sample(r)
         end
         if S.pending and t-S.pending.at>=0.30 then MT.dump() end
     end
     local names={}
-    for _,v in ipairs({"MOVE_TO_POSITION","MOVE_TO_TARGET","ATTACK_TARGET","ATTACK_MOVE","STOP","HOLD_POSITION","CAST_POSITION","CAST_TARGET","CAST_NO_TARGET","CAST_TOGGLE","CAST_TARGET_TREE"}) do
+    for _,v in ipairs({"MOVE_TO_POSITION","MOVE_TO_TARGET","ATTACK_TARGET","ATTACK_MOVE","STOP","HOLD_POSITION",
+        "CAST_POSITION","CAST_TARGET","CAST_NO_TARGET","CAST_TOGGLE","CAST_TARGET_TREE","CAST_TOGGLE_AUTO",
+        "CAST_TOGGLE_ALT","CAST_RUNE","CAST_RIVER_PAINT"}) do
         local k=Enum.UnitOrder["DOTA_UNIT_ORDER_"..v]
         if k then names[k]=v end
     end
-    function MT.order(d)
-        local r=d and S.units[d.npc]
-        if not r or not enabled() or (d.player and d.player~=Players.GetLocal()) then return end
+    local function note_order(d,u,ability)
+        local watch=DL.job and DL.job.watch
+        local w=watch and watch[u]
+        local r=S.units[u]
+        if not (w or r) or not valid(u) then return end
+        local a=ability and Ability.GetName(ability)
+        if w then
+            w.row.orders=w.row.orders+1
+            w.row.last=a or tostring(d.order)
+            if a=="meepo_petrify" then w.row.dig_attempt=true else react(w,w.row.last) end
+        end
+        if not r or not enabled() then return end
         local action=names[d.order] or tostring(d.order)
-        local a=spell(d.ability)
-        local key=action.." "..a.." target="..label(d.target).." queue="..tostring(d.queue).." id="..tostring(d.identifier or "-"):sub(1,64)
+        local key=action.." "..(a or "-").." target="..label(d.target).." queue="..tostring(d.queue)
+            .." id="..tostring(d.identifier or "-"):sub(1,64).." issuer="..tostring(d.orderIssuer)
         local t=GameRules.GetGameTime()
-        r.order=string.format("%.3f %s point=%s",t,key,xy(d.position))
-        if a=="-" and key==r.last and t-r.at<0.35 then return end
-        r.last,r.at=key,t
-        emit(r,"order",key.." point="..xy(d.position))
+        local p=d.position
+        local details=key.." point="..(p and string.format("%.9g,%.9g,%.9g",p.x,p.y,p.z or 0) or "-")
+        r.order=string.format("%.3f %s",t,details)
+        if not ability and action:sub(1,5)~="CAST_" and details==r.last and t>=r.at and t-r.at<0.35 then return end
+        r.last,r.at=details,t
+        emit(r,"order",details)
+    end
+    function script.OnPrepareUnitOrders(d)
+        if not d or (not S.main and not (DL.job and DL.job.watch)) then return true end
+        local player=Players.GetLocal()
+        if not player or (d.player and d.player~=player) then return true end
+        local issuer=Enum.PlayerOrderIssuer
+        local action=names[d.order]
+        if valid(d.ability) and Entity.IsAbility(d.ability) then
+            local owner=Ability.GetOwner(d.ability)
+            note_order(d,valid(owner) and owner or d.npc,d.ability)
+        elseif d.ability or (action and action:sub(1,5)=="CAST_") then
+            note_order(d,d.npc)
+        elseif d.orderIssuer==issuer.DOTA_ORDER_ISSUER_HERO_ONLY then
+            note_order(d,Heroes.GetLocal())
+        elseif d.orderIssuer==issuer.DOTA_ORDER_ISSUER_SELECTED_UNITS then
+            local selected=Player.GetSelectedUnits(player)
+            if not selected or #selected==0 then
+                note_order(d,d.npc)
+            else
+                local seen={}
+                for _,u in ipairs(selected) do
+                    if not seen[u] then
+                        seen[u]=true
+                        note_order(d,u)
+                    end
+                end
+            end
+        else
+            note_order(d,d.npc)
+        end
+        return true
     end
     function MT.hurt(d)
         if not d then return end
@@ -2086,54 +2321,77 @@ do
     end
 end
 function script.OnEntityKilled(d)
-    MT.call(MT.killed,d)
     Bots.death(d)
+    MT.killed(d)
 end
 function script.OnModifierDestroy(u,m)
-    MT.call(MT.mod,u,m,"mod_end")
+    MT.mod(u,m,"mod_end")
 end
 
-function script.OnPrepareUnitOrders(d)
-	MT.call(MT.order,d)
-	local j=DL.job
-	local w=j and j.watch and d and j.watch[d.npc]
-	if w then
-		local a=d.ability
-		local action=a and Entity.IsEntity(a) and Ability.GetName(a) or tostring(d.order)
-		w.row.orders=w.row.orders+1
-		w.row.last=action
-		react(w,action)
-	end
-	return true
-end
 function script.OnEntityHurt(d)
-	MT.call(MT.hurt,d)
 	local j=DL.job
 	local w=j and j.watch and d and j.watch[d.target]
 	if w and (d.source==j.h or d.ability==j.a) then
 		w.row.damage=w.row.damage+(d.damage or 0)
-		if d.ability==j.a then w.row.spell_damage=(w.row.spell_damage or 0)+(d.damage or 0) end
+		if d.ability==j.a and (d.damage or 0)>0 then
+			w.row.spell_damage=(w.row.spell_damage or 0)+d.damage
+			if not j.confirmed then j.confirmed,j.cast_at=true,GameRules.GetGameTime() end
+		end
 	end
+	MT.hurt(d)
 end
 function script.OnModifierCreate(u,mod)
-	MT.call(MT.mod,u,mod,"mod_start")
 	local j=DL.job
 	local w=j and j.watch and j.watch[u]
 	if w and mod then
 		local name=Modifier.GetName(mod) or ""
 		if name:find("bex_",1,true) then
 			w.row.mod=name
-			if not j.confirmed and name:find(j.spell,1,true) then j.confirmed,j.cast_at=true,GameRules.GetGameTime() end
+			if Modifier.GetAbility(mod)==j.a and Modifier.GetCaster(mod)==j.h then
+				w.row.spell_mod=name
+				if not j.confirmed then j.confirmed,j.cast_at=true,GameRules.GetGameTime() end
+			end
 		end
 		if name:find("madness_debuff",1,true) or name:find("stunned",1,true) or name:find("rooted",1,true) then w.row.control=name end
-		if name:find("meepo_petrify",1,true) then w.row.dig=true react(w,"Dig") end
+		if name=="modifier_meepo_petrify" then
+			local caster,a=Modifier.GetCaster(mod),Modifier.GetAbility(mod)
+			if (not caster or caster==u) and (not a or a==w.dig) then confirmDig(w) end
+		end
 	end
+	MT.mod(u,mod,"mod_start")
+end
+local function track_exposure(j,w,p,now)
+	if not j.cast_at or j.radius<=0 or (j.moving and not readyUnit(j.h)) then return end
+	local r=w.row
+	local elapsed=now-j.cast_at
+	if j.moving and j.duration>0 and elapsed>j.delay+j.duration then return end
+	local center=j.moving and origin(j.h) or j.center
+	local distance=distance2(p,center)
+	if j.moving then r.closest=math.min(r.closest or distance,distance) end
+	if not j.moving and r.impact_gap then return end
+	if not w.exposure then
+		if distance2(w.p,center)<=j.radius and distance2(w.p,j.center)<=j.radius then
+			w.exposure=j.center
+		elseif distance<=j.radius then
+			w.exposure=center
+		end
+	end
+	local boundary=j.radius+w.hull
+	if distance<=boundary then
+		w.exited=false
+	elseif w.exposure and r.movement>12 and distance2(p,w.exposure)>boundary
+		and (not j.moving or distance2(w.prev,center)<=boundary) then
+		w.exited=true
+	end
+	if elapsed<j.delay then return end
+	r.impact_gap=math.floor(distance)
+	r.outside=distance>boundary
 end
 local function observe(j,now)
 	local valid=Entity.IsEntity(j.a) and Entity.IsEntity(j.h)
 	local phase=valid and Ability.IsInAbilityPhase(j.a)
 	if phase and not j.phase then j.phase=now end
-	if not j.confirmed and valid and (Ability.GetCooldown(j.a)>0 or NPC.GetMana(j.h)<j.mana-1 or (j.phase and not phase and now-j.phase>=math.max(0.05,Ability.GetCastPoint(j.a,true)-0.07))) then
+	if not j.confirmed and valid and Ability.GetCooldown(j.a)>0 then
 		j.confirmed=true
 		j.cast_at=now
 	end
@@ -2141,14 +2399,15 @@ local function observe(j,now)
 		if readyUnit(u) then
 			local p=origin(u)
 			local r=w.row
-			if (j.friendly or j.spell==spells[3]) and Entity.IsEntity(j.h) then
-				local dist=math.floor(distance2(p,origin(j.h)))
-				r.closest=math.min(r.closest or dist,dist)
-			end
 			w.low=math.min(w.low,Entity.GetHealth(u))
-			if w.dig and r.dig_ready and Entity.IsEntity(w.dig) and (Ability.IsInAbilityPhase(w.dig) or Ability.GetCooldown(w.dig)>0) then
-				r.dig=true
-				react(w,"Dig")
+			if not r.dig and w.dig and Entity.IsEntity(w.dig) then
+				if Ability.IsInAbilityPhase(w.dig) then
+					r.dig_attempt=true
+				elseif Ability.GetCooldown(w.dig)>0 then
+					if w.dig_available then confirmDig(w) end
+				elseif not w.dig_available then
+					w.dig_available=Ability.IsCastable(w.dig,NPC.GetMana(u))
+				end
 			end
 			if w.blink and r.blink_ready and Entity.IsEntity(w.blink) and Ability.GetCooldown(w.blink)>4 then
 				r.blink=true
@@ -2157,13 +2416,11 @@ local function observe(j,now)
 			local moved=distance2(w.p,p)
 			if moved>12 then react(w,"move") end
 			if w.prev and distance2(w.prev,p)>180 then r.jump=true end
-			w.prev=p
 			r.movement=math.max(r.movement,math.floor(moved))
-			if j.cast_at and j.radius>0 and now>=j.cast_at+j.delay and not r.impact_gap then
-				r.impact_gap=math.floor(distance2(j.point,p))
-				r.outside=r.impact_gap>j.radius+NPC.GetHullRadius(u)
-			end
-		elseif Entity.IsEntity(u) and not Entity.IsAlive(u) then w.low=0 end
+			track_exposure(j,w,p,now)
+			w.prev=p
+		elseif Entity.IsEntity(u) and not Entity.IsAlive(u) then w.low=0
+		else w.missing=true end
 	end
 	if not j.confirmed and now-j.at>2 then
 		if not j.phase and not j.retry and readyUnit(j.h) then
@@ -2173,32 +2430,36 @@ local function observe(j,now)
 		DL.stop(L("dl_failed"))
 		return
 	end
-	if not j.cast_at or now-j.cast_at < ((j.friendly or j.spell==spells[3]) and 5 or 2.2) then return end
-	local hits,monitored=0,0
+	if not j.cast_at or now-j.cast_at < (j.moving and math.max(5,j.delay+j.duration) or math.max(2.2,j.delay)) then return end
+	local hits,monitored,walks=0,0,0
 	for _,w in pairs(j.watch) do
 		local r=w.row
 		r.loss=r.hp-w.low
 		r.release=math.floor((j.cast_at-j.at)*1000+0.5)
-		r.monitored=r.target or (j.radius>0 and r.gap<=j.radius+24)
-		if j.friendly or j.spell==spells[3] then
-			r.monitored=r.loss>0 or r.damage>0 or r.mod~=nil or r.dig==true or r.blink==true
-		end
+		r.hit=(r.spell_damage or 0)>0 or r.spell_mod~=nil
+		r.monitored=r.hit or w.exposure~=nil
+		r.walked=w.exited==true and not w.missing and not r.hit and not r.jump and not r.dig and not r.blink
+			and r.loss==0 and r.damage==0 and r.control=="-" and not r.mod
+		r.outcome=not r.monitored and "unverified" or r.hit and "hit" or r.walked and "walk" or "other"
 		if r.monitored then
 			monitored=monitored+1
-			if r.loss>0 or r.damage>0 or r.control~="-" then hits=hits+1 end
+			if r.hit then hits=hits+1 elseif r.walked then walks=walks+1 end
 		end
 		DL.rows[#DL.rows+1]=r
 		if #DL.rows>500 then table.remove(DL.rows,1) end
 	end
 	DL.round=DL.round+1
 	DL.last=j.profile
-	local summary=string.format("%s %d/%d · %s %d/%d",modes[j.mode],DL.round,j.total,L("dl_hits"),hits,monitored)
+	local summary=string.format("%d/%d · %s %d/%d · %s %d",DL.round,j.total,L("dl_hits"),hits,monitored,L("dl_walk"),walks)
 	if monitored==0 then summary=modes[j.mode].." · "..L("dl_unverified") end
 	ui.dl_result:Name(summary)
 	local stat=DL.stats[j.mode]
-	if stat.spell~=j.spell then stat.spell,stat.hits,stat.n=j.spell,0,0 end
-	stat.hits,stat.n=stat.hits+hits,stat.n+monitored
-	stat.label:Name(string.format("%s · %s · %d/%d",modes[j.mode],j.spell:sub(5),stat.hits,stat.n))
+	local key=table.concat({j.spell,j.mainOnly and "main" or "all",j.verify and "custom" or "current"},"/")
+	stat.buckets=stat.buckets or {}
+	local total=stat.buckets[key] or {hits=0,n=0,walks=0}
+	stat.buckets[key]=total
+	total.hits,total.n,total.walks=total.hits+hits,total.n+monitored,total.walks+walks
+	stat.label:Name(string.format("%s · %s · %d/%d · %s %d",modes[j.mode],j.spell:sub(5),total.hits,total.n,L("dl_walk"),total.walks))
 	j.watch,j.at,j.phase,j.retry=nil,nil,nil,nil
 	if DL.round>=j.total then
 		DL.stop(L("dl_done"))
@@ -2228,6 +2489,14 @@ function DL.tick()
 	end
 	if j.at then observe(j,now) else beginCast(j,now) end
 end
+local function csv_cell(value)
+	if value==nil then return "" end
+	if type(value)~="string" then return tostring(value) end
+	value=value:gsub("\r","\\r"):gsub("\n","\\n")
+	if value:find("^%s*[=+@%-]") and value~="-" then value="'"..value end
+	if value:find('[,"]') then return '"'..value:gsub('"','""')..'"' end
+	return value
+end
 function DL.menu(tab)
 	local page=tab:Create("Dodger Lab")
 	local play=page:Create("dl_setup",Enum.GroupSide.Left)
@@ -2249,19 +2518,22 @@ function DL.menu(tab)
 		if DL.job then return end
 		DL.rows,DL.last,DL.round={},nil,0
 		for i,stat in ipairs(DL.stats) do
-			stat.spell=nil
+			stat.buckets=nil
 			stat.label:Name(modes[i])
 		end
 		ui.dl_result:Name(L("dl_results"))
 		report(L("dl_idle"))
 	end)
 	results:Button("dl_csv",function()
-		local keys={"mode","spell","priority","trial","unit","main","target","monitored","start","release","hp","gap","impact_gap","outside","reaction","orders","action","last","movement","jump","dig_ready","blink_ready","blink","dig","damage","spell_damage","loss","closest","mod","control"}
-		Log.Write("[DodgerLab] "..table.concat(keys,","))
+		local keys={"mode","spell","priority","trial","unit","main","target","monitored","start","release","hp","gap","impact_gap","outside",
+			"reaction","orders","action","last","movement","jump","dig_ready","blink_ready","blink","dig","damage","spell_damage",
+			"loss","closest","mod","control","spell_mod","hit","walked","outcome","dig_attempt"}
+		local logger=Logger("DodgerLab")
+		logger:info(table.concat(keys,","))
 		for _,row in ipairs(DL.rows) do
 			local cells={}
-			for i,key in ipairs(keys) do cells[i]=row[key]==nil and "" or tostring(row[key]) end
-			Log.Write("[DodgerLab] "..table.concat(cells,","))
+			for i,key in ipairs(keys) do cells[i]=csv_cell(row[key]) end
+			logger:info(table.concat(cells,","))
 		end
 		report("CSV · debug.log · "..#DL.rows)
 	end)
@@ -2275,24 +2547,29 @@ do
 	ui.enable:SetCallback(function()
 		local off = not ui.enable:Get()
 		if off then
+			if launch.stage~="idle" then cancel_launch() end
+			if job then
+				job=nil
+				progress("lt_aborted")
+			end
+			if DL.job then DL.stop(L("dl_stop")) end
 			if Bots.waves and Engine.IsInGame() and GameRules.GetMatchID()==Bots.waves and host_status().lab and host_status().local_host then
 				Engine.ExecuteCommand("dota_creeps_no_spawning_disable")
 				Bots.waves=nil
 			end
 			Bots.cancel_pending()
 		end
-		ui.lab_start:Disabled(off or launch.stage ~= "idle")
 		for _, widget in ipairs(controls) do widget:Disabled(off) end
+		show_launch()
 	end, true)
-	show_launch()
 end
 
 function script.OnUpdate()
-	MT.call(MT.tick)
 	DL.tick()
 	run_kit()
 	Bots.check_gear()
 	Bots.check_respawn()
+	MT.tick()
 end
 
 function script.OnGameEnd()
@@ -2301,7 +2578,6 @@ function script.OnGameEnd()
 	Bots.cancel_pending()
 	Bots.revive_status=nil
 	lobby_cache={at=0,value=false}
-	MT.call(MT.finish,"game_end")
 	DL.stop(L("dl_idle"))
 	Bots.funded = nil
 	if launch.stage == "idle" then
@@ -2312,11 +2588,12 @@ function script.OnGameEnd()
 	progress_view = { key = "lt_quick" }
 	ui.progress:Visible(false)
 	last_command = ""
+	MT.finish("game_end")
 end
 
 function script.OnScriptsLoaded()
-	MT.call(MT.ready)
 	restore()
+	MT.ready()
 	if type(ai_bridge) ~= "table" or type(ai_bridge.tool) ~= "function" then return end
 	ai_bridge.tool("lobby_tests_status", "Read practice panel status and last requested console command.", {}, function()
 		local lab_inventory = Bots.lab_inventory()
@@ -2326,10 +2603,10 @@ function script.OnScriptsLoaded()
 			practice = available(),
 			meepo_trace = MT.status(), dodger_lab = DL.status(), lab = Bots.lab_status(), arc_inventory = lab_inventory and lab_inventory.arc, lab_inventory = lab_inventory, requested_mode = launch.mode,
 			last_command = last_command,
-			respawn_status = Bots.revive_status, rounds=Bots.rounds,gear_checks = Bots.checks, gear_active = Bots.gear and Bots.gear.active or false,
+			respawn_status = Bots.revive_status, rounds=Bots.rounds,gear_checks = Bots.refresh_checks(lab_inventory), gear_active = Bots.gear and Bots.gear.active or false,
 			cheats = ConVar.Find("sv_cheats") and ConVar.GetBool(ConVar.Find("sv_cheats")) or false,
 			meepo_points = Engine.IsInGame() and Heroes.GetLocal() and Hero.GetAbilityPoints(Heroes.GetLocal()) or nil,
-			meepo_blessing = Engine.IsInGame() and Heroes.GetLocal() and owns(Heroes.GetLocal(), "ultimate_scepter_2") or false,
+			meepo_blessing = Engine.IsInGame() and Heroes.GetLocal() and has_blessing(Heroes.GetLocal()) or false,
 			hero_level = Engine.IsInGame() and Heroes.GetLocal() and NPC.GetCurrentLevel(Heroes.GetLocal()) or nil, kit_status = result, target_level = job and job.target or nil,
 			game_phase = Engine.IsInGame() and match_state() or nil,
 			clock = Engine.IsInGame() and GameRules.GetDOTATime(true, true) or nil,

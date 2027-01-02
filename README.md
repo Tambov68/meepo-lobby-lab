@@ -34,9 +34,9 @@
 2. Скачай [**Meepo-Lobby-Tests-Umbrella.zip**](https://github.com/Tambov68/meepo-lobby-lab/releases/latest/download/Meepo-Lobby-Tests-Umbrella.zip) и распакуй архив.
 3. Положи `LobbyTests.lua` в папку `scripts` Umbrella.
 4. Скопируй папку `bots` в `game/dota/scripts/vscripts/` локальных файлов Dota 2 (чтобы получился путь `game/dota/scripts/vscripts/bots/hero_selection.lua`).
-5. Запусти Dota 2 с Umbrella, включи `LobbyTests.lua` в **Local scripts** и открой **Scripts → Lobby Tests → Тесты Meepo**. При проверке с [**OpenAI Five Meepo**](https://github.com/Tambov68/openai-five-meepo) отключи штатный облачный Meepo.
+5. Запусти Dota 2 с Umbrella, включи `LobbyTests.lua` в **Local scripts** и открой **Scripts → Lobby Tests → Meepo Tests**. При проверке с [**OpenAI Five Meepo**](https://github.com/Tambov68/openai-five-meepo) отключи штатный облачный Meepo.
 
-👉 Подробный разбор всех режимов, закупки ботов, повторов и Dodger Lab — в [**Umbrella/README.md**](Umbrella/README.md).
+После обновления с v1.1.0 проверь настройки переименованной вкладки. [Режимы и управление](Umbrella/README.md) · [Локальные тесты](Umbrella/tests/README.md)
 
 ### Quick Install (EN)
 
@@ -44,7 +44,9 @@
 2. Download [**Meepo-Lobby-Tests-Umbrella.zip**](https://github.com/Tambov68/meepo-lobby-lab/releases/latest/download/Meepo-Lobby-Tests-Umbrella.zip) and extract it.
 3. Place `LobbyTests.lua` into Umbrella’s `scripts` folder.
 4. Copy the `bots` folder into Dota 2’s `game/dota/scripts/vscripts/` directory (`game/dota/scripts/vscripts/bots/hero_selection.lua`).
-5. Launch Dota 2 with Umbrella, enable `LobbyTests.lua` under **Local scripts**, and open **Scripts → Lobby Tests**. When testing [**OpenAI Five Meepo**](https://github.com/Tambov68/openai-five-meepo), turn off the default Cloud Meepo script.
+5. Launch Dota 2 with Umbrella, enable `LobbyTests.lua` under **Local scripts**, and open **Scripts → Lobby Tests → Meepo Tests**. When testing [**OpenAI Five Meepo**](https://github.com/Tambov68/openai-five-meepo), turn off the default Cloud Meepo script.
+
+Upgrading from v1.1.0? Check the renamed tab's settings, including the event log. [Offline tests](Umbrella/tests/README.md)
 
 ---
 
